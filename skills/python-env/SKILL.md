@@ -39,7 +39,7 @@ environment after its job (`train-torch`, `infer-jax`) rather than the project.
 Prefer conda-forge for compiled geoscience libraries (`eccodes`, `cfgrib`,
 `cartopy`, `esmpy`, `xesmf`, `netcdf4`), which pip builds badly or not at all.
 
-## If cvenv Is Not Installed
+## Ask Before Installing cvenv
 
 Check with `command -v cvenv`, then `~/.cvenv/bin/cvenv`, the installer's
 default location, because a non-interactive shell may not have it on `PATH`.
@@ -57,7 +57,7 @@ curl -fsSL https://raw.githubusercontent.com/amarchakitus/cvenv/main/installatio
 
 Use `--modify-rc` instead only if they agreed to the profile edit.
 
-## Using cvenv
+## Run Everything Through cvenv On A Cluster
 
 Rules that matter most:
 
@@ -77,39 +77,18 @@ Rules that matter most:
   permissions or settings.
 
 ```bash
-cvenv envs                                        # what exists, and its status
-cvenv init train-torch --cuda 12.4 python=3.12 pytorch-gpu xarray zarr
-cvenv add --env train-torch "dask>=2024.1" netcdf4
-cvenv add --env train-torch --pypi mlflow         # PyPI only when not on conda-forge
-cvenv rebuild --env train-torch --slurm --wait    # one rebuild after all changes
-cvenv run --env train-torch python train.py       # exit code propagates
-<env-path>/.cvenv/bin/python train.py             # the shim; same as cvenv run
-cvenv init . python=3.12                          # a project's own pixi.toml, image in the store
-cvenv init NAME --import environment.yml          # adopt an existing conda spec
-cvenv info --env NAME --json                      # paths, build time, staleness
+cvenv envs                                     # what exists, and its status
+cvenv init NAME --cuda 12.4 python=3.12 PKG    # writes pixi.toml only; no build
+cvenv rebuild --env NAME --slurm --wait        # build; one rebuild after all changes
+cvenv run --env NAME python script.py          # run; the exit code propagates
 ```
 
-In a batch script, activate with `eval` or call the shim:
+Read `references/cvenv.md` for the fuller set of commands, batch scripts and
+the behavior that surprises people. For anything it does not cover, run
+`cvenv agent-guide`, which prints the guide for the installed version, or read
+cvenv's [`docs/AGENTS.md`](https://github.com/amarchakitus/cvenv/blob/main/docs/AGENTS.md).
 
-```bash
-#SBATCH --gres=gpu:1
-eval "$(cvenv activate train-torch)"
-srun python train.py
-```
-
-Inside the Apptainer backend, host-only tools (`sbatch`, `squeue`, `module`)
-do not exist: submit jobs from the host shell, not from Python running in the
-environment. A path outside `$HOME`, `/tmp`, the working directory and the
-site's bind paths needs `CVENV_BINDS=/that/path`. Each command start costs
-about half a second, so loop inside Python rather than starting `python`
-thousands of times from the shell.
-
-For anything else — status values, wrapped containers, squashing an existing
-conda env, sharing with a group, troubleshooting — run `cvenv agent-guide`,
-which prints the guide for the installed version, or read
-[`docs/AGENTS.md`](https://github.com/amarchakitus/cvenv/blob/main/docs/AGENTS.md).
-
-## Using pixi
+## Use pixi Off The Cluster
 
 - `pixi init`, then `pixi add pkg` (conda-forge) or `pixi add --pypi pkg`, and
   `pixi run CMD`. Commit both `pixi.toml` and `pixi.lock`.
@@ -120,7 +99,7 @@ which prints the guide for the installed version, or read
   filesystem creates `.pixi/` there, which is the case cvenv exists for. Run
   `cvenv init .` in that project instead.
 
-## Using uv
+## Use uv Only Where The Project Does
 
 - `uv add pkg`, `uv sync`, `uv run CMD`. Commit `pyproject.toml` and
   `uv.lock`.
@@ -136,7 +115,7 @@ output of `cvenv info --env NAME --json` and a copy of the environment's
 in the image. For pixi or uv, copy the lock file and record the Python version.
 A rebuild between two runs changes the environment even when its name does not.
 
-## Guard Hook
+## Let The Hook Catch Shared-Filesystem Envs
 
 `hooks/guard_shared_env_creation.py` refuses commands that would create an
 environment on the shared filesystem: `python -m venv`, `virtualenv`,
