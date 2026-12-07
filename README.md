@@ -61,6 +61,10 @@ Each name links to the skill's folder.
 
 - **[slurm](skills/slurm/)**: submit, inspect and debug Slurm jobs without
   mixing scheduler problems with runtime failures.
+- **[python-env](skills/python-env/)**: pick and use Python environments:
+  cvenv on HPC clusters so environments don't fill file-count quotas, pixi
+  elsewhere, uv where a project already uses it. Ships an opt-in guard against
+  creating environments on a shared filesystem.
 - **[job-babysitting](skills/job-babysitting/)**: classify job health and choose
   the next action.
 - **[run-provenance](skills/run-provenance/)**: decide how much provenance a run

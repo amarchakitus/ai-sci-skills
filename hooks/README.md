@@ -9,9 +9,12 @@ a guard skill's `hooks/` folder links to.
 | Skill | Hook | Refuses | Turned on |
 | --- | --- | --- | --- |
 | `slurm` | `block_login_node_walks.py` | a recursive `find`, `rg`, `du`, `ls -R` or `os.walk` over a shared filesystem from a login node | by hand, below; settings in `skills/slurm/README.md` |
+| `python-env` | `guard_shared_env_creation.py` | a `venv`, `conda create`, `uv venv`/`uv sync`, `pixi install` or `pip install --user` that would land on a shared filesystem | by the plugin, but inert until `PYTHON_ENV_GUARD_SHARED_ROOTS` is set; settings in `skills/python-env/README.md` |
 | `humanize` | `guard_american_spelling.py` | a `git commit` that adds British spellings to prose, comments or strings | by hand, below |
 
-None of them turns itself on. Each would act in every repository, so you
+None of them acts on its own. `slurm` and `humanize` are turned on by hand;
+`python-env` is registered by its plugin but does nothing until you name your
+cluster's shared filesystems. Each would act in every repository, so you
 choose them.
 
 `agentcomm` ships a different kind of hook: `agentcomm_deliver.py` refuses

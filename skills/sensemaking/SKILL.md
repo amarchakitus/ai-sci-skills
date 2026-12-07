@@ -89,7 +89,10 @@ Before reading a skill difference between models, confirm that both sides use:
 - the same latitude weighting and region masks, and the same lead-time
   definition (from initialization, not from the first output step);
 - for ACC, the same climatology and climatology period; for CRPS, the same
-  ensemble size or the fair estimator.
+  ensemble size or the fair estimator;
+- for a baseline you run yourself, such as a released JAX model, the published
+  inputs, normalization, initialization source and numerical precision. Before
+  comparing, reproduce one of its published scores under your protocol.
 
 A lower RMSE at long lead times is often a smoother forecast, not a better one.
 Check the power spectrum and the activity (forecast variance) before calling an

@@ -54,6 +54,10 @@
       "source": "./skills/paper-structure"
     },
     {
+      "name": "python-env",
+      "source": "./skills/python-env"
+    },
+    {
       "name": "quarto-presentations",
       "source": "./skills/quarto-presentations"
     },

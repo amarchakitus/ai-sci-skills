@@ -104,6 +104,7 @@ skills you installed:
 | `quota-saving-mode` | Nothing for Claude Code. Codex uses `await-notify` from step 4. |
 | `claude-code-worker` | Needs the `claude` command installed and logged in; if it is missing, tell the person. |
 | `slurm` | Nothing now. On first use in a project it writes the cluster's facts to `docs/slurm-site.md`. Its login-node guard is optional: **ask** before turning it on, as `hooks/README.md` describes. |
+| `python-env` | On an HPC cluster, check for `cvenv` (`command -v cvenv`, or `~/.cvenv/bin/cvenv`). If it is missing, **ask** before installing it as the skill describes; the installer writes settings and can edit the shell profile. Its shared-filesystem guard is optional: **ask** before setting `PYTHON_ENV_GUARD_SHARED_ROOTS`, as `skills/python-env/README.md` describes. |
 | `humanize` | Its US-spelling commit guard is optional: **ask** before turning it on, as `hooks/README.md` describes. |
 
 ## 6. Restart
