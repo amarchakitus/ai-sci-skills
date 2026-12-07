@@ -23,7 +23,7 @@ If you are not already reading a clone, clone it where the person keeps
 software, by default `~/ai-sci-skills`:
 
 ```bash
-git clone https://github.com/uchicago-dsi/ai-sci-skills.git ~/ai-sci-skills
+git clone https://github.com/amarchakitus/ai-sci-skills.git ~/ai-sci-skills
 ```
 
 ## 3. Install the skills
@@ -33,7 +33,7 @@ brings the skill's helper agents, puts its commands on your `PATH`, and turns
 on its hooks where the skill says they should be on.
 
 ```
-claude plugin marketplace add uchicago-dsi/ai-sci-skills
+claude plugin marketplace add amarchakitus/ai-sci-skills
 claude plugin install <skill>@ai-sci-skills --scope user
 ```
 

@@ -54,13 +54,14 @@ own slide or in its own paragraph:
 - **The question**, stated as a question or as the claim the slide makes. A
   title such as "Short answer: …" is unreadable unless the question it answers
   is on the same slide.
-- **The data**: which measurement, at which locations (which vessel, which
-  levels along it, what ROI), in how many exams or participants, from which
-  protocols.
+- **The data**: which variables, at which levels and lead times, over which
+  region, for how many initialization dates in which years, verified against
+  which analysis.
 - **What was done to it**: what was fitted, what was held fixed, what was
   shifted or scaled and by what, what was left out and predicted. Say the
-  operation concretely ("each level's curve was shifted in time by its own
-  fitted delay and divided by its own gain"), not by the name of the method.
+  operation concretely ("each forecast was rolled out 40 six-hour steps from
+  the 00 UTC analysis and scored against ERA5 at every step"), not by the name
+  of the method.
 - **What a positive result would look like**, and what was seen instead.
 - **What it means**: one sentence interpreting the result for the argument,
   after the figure has been walked through.

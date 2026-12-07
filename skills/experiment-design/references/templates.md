@@ -26,7 +26,7 @@
 
 - baseline + one targeted variation
 - one cheap pilot before broad launch
-- one slice/case/subset before whole-dataset run
+- one initialization date, event or region as a mechanics check before the full evaluation period
 - one mechanism check before parameter sweep
 
 ## Anti-Patterns

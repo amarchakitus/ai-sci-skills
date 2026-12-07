@@ -17,7 +17,7 @@ that project's own notes (see [Adapting to a project](#adapting-to-a-project)).
 Ask your coding agent to do it:
 
 ```
-Install the skills from https://github.com/uchicago-dsi/ai-sci-skills for
+Install the skills from https://github.com/amarchakitus/ai-sci-skills for
 yourself, following its INSTALL.md.
 ```
 

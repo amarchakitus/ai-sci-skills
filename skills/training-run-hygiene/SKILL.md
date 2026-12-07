@@ -70,9 +70,15 @@ sources are bound to the intended experiment. Include the output-directory link 
 
 Keep one canonical learning-curve figure per experiment at its output root, such
 as `learning_curve.png`, containing the optimization loss and the same task
-metric on training and validation data on separate axes. For segmentation, show
-training and validation Dice beside the loss; patch objectives alone are not
-segmentation validation. Use the same deterministic inference recipe,
+metric on training and validation data on separate axes. For a forecast model,
+show latitude-weighted RMSE and ACC for a fixed set of headline variables (for
+example Z500, T850, T2m, 10 m wind, precipitation) at fixed lead times beside
+the loss, computed from an autoregressive rollout; a one-step training loss is
+not forecast validation. For an ensemble or generative model, show CRPS (the
+fair estimator, with the ensemble size recorded) and the spread–skill ratio; a
+denoising or diffusion loss is not forecast validation either. For downscaling,
+show the task error beside a power-spectrum ratio against the high-resolution
+target. Use the same deterministic inference recipe,
 aggregation and fixed eligible membership for both metric series.
 Training-set evaluation is descriptive fit, not evidence of generalization.
 
@@ -160,8 +166,14 @@ for a plot. Training, asynchronous validation and QC workers consume the same
 recorded measurements and plotting owners. Keep common readout settings fixed
 across checkpoints and ablations.
 
-By default, show example/image QC as grids of one complete batch: inputs, augmentations,
-outputs, reconstructions, scores, attention maps and native-detail crops. Include
+By default, show example QC as grids of one complete batch: inputs, augmentations,
+outputs, scores, attention maps and native-detail crops. For gridded weather
+fields, a QC grid is a set of maps for fixed variables, levels and lead times:
+the forecast, the verifying analysis and their difference, plus individual
+ensemble members and the ensemble mean for an ensemble model. Use the full
+domain on a stated projection, one fixed color scale per variable across lead
+times and checkpoints, and a diverging scale centered at zero for errors.
+Include
 every batch member and every applicable consumed view and context/reference role,
 with clear labels. Use the data loader's grouping and configured batch size;
 identify a fixed QC batch explicitly. Save the grids in the experiment output
@@ -205,6 +217,13 @@ target are indistinguishable without the denominator: a run whose loss read
 `0.0048` in physical units squared, against a target mean square of `0.0061`, had
 learned almost nothing and looked healthy for a month.
 
+Say what "predicting zero" means for each target. For a standardized field it
+is predicting the normalization mean; for a model that predicts the tendency
+or residual from the current state, it is persistence. Persistence is a strong
+baseline at short lead times, so a residual model whose ratio stays near `1.0`
+has learned nothing beyond persistence, even when its absolute RMSE already
+looks competitive.
+
 Render human-readable curves at a predeclared cadence throughout training, not
 only at completion, and render them so a failure to learn is visible: plot the
 scale-free ratio with its no-skill reference line and a smoothed trend. One point
@@ -224,7 +243,9 @@ Follow `experiment-design` for the full-dataset default and what a mechanics
 check may and may not establish. For an unverified training path, the check
 covers forward/backward execution, finite gradients, geometry, memory,
 checkpoint writing and required diagnostics. During the full run, monitor
-learning against matched no-skill and non-learned references.
+learning against matched no-skill and non-learned references: climatology and
+persistence for a forecast, and an operational or published baseline (such as
+IFS HRES or ENS) scored by the same protocol where one exists.
 
 ## Run Predeclared, Outcome-Blind Longitudinal QC
 
@@ -234,6 +255,26 @@ on the full eligible roster. A fixed selection spanning major source strata may
 provide visual illustrations alongside those diagnostics. Run QC at the declared checkpoint
 cadence, preserve physical aspect ratio and the full input extent, and include
 task-appropriate fidelity and failure-mode diagnostics.
+
+A forecast or emulation model has failure modes that headline scores hide,
+and each needs a numerical diagnostic at the same cadence:
+
+- **Blurring.** RMSE rewards a forecast that smooths away unpredictable
+  scales, so a falling RMSE can mean a blurrier forecast rather than a better
+  one. Record the power spectrum of forecast against target by lead time for
+  the headline variables, and report lost variance at small scales next to
+  any RMSE gain.
+- **Rollout instability.** Roll out to at least the longest lead time the
+  paper claims, and further for subseasonal or climate use. Record global
+  means, total energy or another conserved quantity, and the fraction of
+  nonfinite or out-of-range values per step. A run that blows up after the
+  validation horizon is not stable.
+- **Drift and climatology bias.** For long rollouts, compare the model's
+  climatology (means, variance, seasonal cycle) against the reference period's,
+  not only its error against individual dates.
+- **Underdispersion.** An ensemble whose spread is much smaller than its error
+  is overconfident, and a competitive ensemble-mean RMSE does not rule it out.
+  Record the spread–skill ratio and a rank histogram by lead time.
 
 Any model that emits a latent or parameter field must record that field's
 distribution at the same cadence: per field a median, a low and a high percentile,

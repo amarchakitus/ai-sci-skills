@@ -33,5 +33,5 @@ groups, seeds) against each other.
 Classify each run as healthy, suspicious, or failing, and say which item drove
 that. For anything not healthy, name the smallest controlled check that would
 settle it (the training-audit skill has the menu). Lead with the verdicts;
-keep evidence to the specific files and values. No identifiers, patient data or
-image content in your report.
+keep evidence to the specific files and values. No credentials or restricted
+data in your report.

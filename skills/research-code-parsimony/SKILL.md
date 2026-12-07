@@ -42,9 +42,9 @@ moment code is copied; those obligations cannot wait for publication.
 Prefer a meaningful package hierarchy over a flat directory of long,
 repeated-prefix filenames. When several modules belong to one scientific or
 contract family, let the directory carry that context and give the modules
-short role names: for example, `training/segmentation/unet/runtime.py` rather
-than `training/segmentation_unet_runtime.py`. A separate
-`training/classification/` can own its own data, objective, and QC modules;
+short role names: for example, `training/forecast/graph/runtime.py` rather
+than `training/forecast_graph_runtime.py`. A separate
+`training/downscaling/` can own its own data, objective, and QC modules;
 genuinely shared training infrastructure stays at the shared level.
 Group by cohesive ownership, not chronology, and add depth only when it makes
 navigation and responsibilities clearer. Do not create speculative package

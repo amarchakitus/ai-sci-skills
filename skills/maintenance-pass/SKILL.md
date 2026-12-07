@@ -115,7 +115,7 @@ If evidence is mixed, decide whether the path is stale anyway. A stale script ma
 
 Apply these defaults unless local instructions are stricter:
 
-- Treat source data as read-only. Never delete source imaging, raw measurements, original labels, or other canonical raw data.
+- Treat source data as read-only. Never delete source reanalysis or model output, raw observations, original labels, or other canonical raw data.
 - Do not delete experiment outputs, QC artifacts, run directories, notes, intermediates, or completed-run configs just because a branch did not win.
 - Do not retroactively edit configs or provenance for completed runs.
 - Do not treat `.gitignore` as deletion permission.

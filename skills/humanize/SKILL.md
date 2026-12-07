@@ -1,7 +1,7 @@
 ---
 name: humanize
 description: Edit prose so it sounds like the author and reads plainly - stripping formulaic AI phrasing and replacing jargon with what it actually means. Use whenever writing or revising prose a person will read (slides, briefs, notes, messages, papers, design documents), on an agent's own draft as well as on request via /humanize.
-argument-hint: "[file, selection, or 'all'] [for <audience>] [as talk|journal-imrad]"
+argument-hint: "[file, selection, or 'all'] [for <audience>] [as talk|journal-manuscript]"
 allowed-tools: ["Read", "Grep", "Glob", "Edit", "Write", "Agent"]
 metadata:
   source: adapted from pedrohcgs/claude-code-my-workflow
@@ -39,7 +39,7 @@ Neither job may change what is true.
 - Read applicable project instructions and any documented voice profile
   (`voice-profile.md`, `STYLE.md`, or the local equivalent) before editing.
 - Use American spelling unless the target or the venue says otherwise:
-  center, normalization, hematocrit, behavior, labeled, analyze. British
+  center, normalization, modeling, behavior, labeled, analyze. British
   forms creep in from quoted sources and from earlier drafts, so check rather
   than assume.
 
@@ -49,7 +49,7 @@ Register is how a sentence sounds: contractions, person and voice, how much
 jargon the reader shares, whether naming a method is the job or a lapse. It
 differs enough between a slide and a manuscript that one set of defaults
 cannot serve both, and the difference is not a single axis — a machine
-learning conference paper and a clinical physics manuscript disagree with each
+learning conference paper and a geoscience journal manuscript disagree with each
 other about as much as either disagrees with a talk.
 
 Load exactly one register file from `registers/` and apply it on top of
@@ -57,19 +57,19 @@ everything below:
 
 - `talk.md` — slides, PI and progress updates, lab meetings, notes, chat,
   briefs. **This is the fallback when neither a register nor a specialist audience is specified.**
-- `journal-imrad.md` — a manuscript for a peer-reviewed journal in the
-  Introduction / Methods / Results / Discussion tradition.
+- `journal-manuscript.md` — a manuscript for a peer-reviewed journal,
+  whatever its section order.
 - `ml-conference.md` — a machine learning conference submission with open or
   semi-open review: ICLR, NeurIPS, ICML, CVPR.
 - `specialist-talk.md` — slides, briefs and emails for collaborators who are
-  experts in the measurement (e.g. MRI physicists): the field's vocabulary
+  experts in the science (e.g. atmospheric dynamicists or operational forecasters): the field's vocabulary
   stays unglossed, but every experiment and every figure is explained in full.
 - `design-doc.md` — a document saying how a system is supposed to work, read by
   the person who decides whether it matches their intent.
 
 Take the register from `$ARGUMENTS` when it is named. Otherwise, for slides,
-briefs or emails explicitly addressed to domain specialists (such as MRI
-physicists), use `specialist-talk.md`. Follow a documented audience profile
+briefs or emails explicitly addressed to domain specialists (such as
+atmospheric dynamicists or forecasters), use `specialist-talk.md`. Follow a documented audience profile
 when one applies; for other requests use `talk.md`. Say which register you
 used in the summary so a wrong guess is visible. Do not infer specialist
 expertise from technical vocabulary or file type alone.
@@ -156,12 +156,12 @@ The test is not about the words. It is whether the reader, **at this point in
 the text**, holds the belief being denied. A contrast can only correct an
 expectation the writing has already created.
 
-"The distortion is an overestimate rather than an attenuation" looks like it
-earns its place, because attenuation is what most people expect of an arterial
-measurement error. It does not, unless the text has said so first. If nothing
-before it has told the reader that partial volume can only reduce the measured
-value, "overestimate" already carries the direction and the second half only
-says it is not the other one. Give the sentence that setup and the contrast
+"The model overestimates extremes rather than damping them" looks like it
+earns its place, because damping is what most people expect of an
+MSE-trained forecast. It does not, unless the text has said so first. If
+nothing before it has told the reader that minimizing squared error pulls a
+forecast toward the conditional mean, "overestimates" already carries the
+direction and the second half only says it is not the other one. Give the sentence that setup and the contrast
 becomes load-bearing; leave the setup out and it is filler. So the fix is a
 choice: add the expectation, or delete the antithesis.
 

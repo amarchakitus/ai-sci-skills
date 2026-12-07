@@ -25,7 +25,8 @@ Use this compact form:
 ## Good Reference Choices
 
 - nearest known-good run
-- prior result on the same slice/case/example
+- prior result on the same initialization dates, event, region or lead time
+- climatology and persistence forecasts scored by the same protocol
 - explicit baseline or control
 - same pipeline before the last meaningful change
 - the simplest version of the method that already works
@@ -33,7 +34,8 @@ Use this compact form:
 ## Good Visual Checks
 
 - side-by-side baseline vs candidate artifact
-- overlay or diff image for structural changes
+- forecast, verifying analysis and difference map side by side
+- power spectrum by lead time to tell skill from smoothing
 - curve or trajectory plot for temporal behavior
 - representative failure case next to a known-good case
 - one raw artifact view before and after a suspected fix

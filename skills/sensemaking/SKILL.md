@@ -46,7 +46,7 @@ When using this skill, structure the reasoning as:
 ## Avoid Weak Sensemaking
 
 - Do not report a metric or image difference without saying what it means.
-- Do not prefer a summary metric over a decisive overlay, curve, slice, diff image, or side-by-side view when the mechanism is easier to see than describe.
+- Do not prefer a summary metric over a decisive map, difference map, curve, power spectrum, or side-by-side view when the mechanism is easier to see than describe.
 - Do not narrate confidence beyond what the evidence supports.
 - Do not treat one surprising result as a new truth without comparison.
 - Do not stop at "better" or "worse"; say in what way and relative to what.
@@ -74,11 +74,35 @@ on the shared 12 they agreed to 5e-16.
 Join on physical identity rather than on a positional index. An index is renumbered
 per artifact, and a wrong join returns a plausible number rather than an error.
 
+## Check The Verification Protocol Before Comparing Skill
+
+Two forecast scores are comparable only when they were computed the same way.
+Before reading a skill difference between models, confirm that both sides use:
+
+- the same verifying data. A model trained on ERA5 and scored against ERA5 has
+  an advantage over an operational model scored against ERA5 rather than its
+  own analysis, especially at short lead times;
+- the same initialization dates and times (00 and 12 UTC versus all four
+  synoptic times), and the same evaluation years;
+- the same grid and resolution. Regridding to a coarser grid smooths both
+  forecasts and favors the blurrier one;
+- the same latitude weighting and region masks, and the same lead-time
+  definition (from initialization, not from the first output step);
+- for ACC, the same climatology and climatology period; for CRPS, the same
+  ensemble size or the fair estimator.
+
+A lower RMSE at long lead times is often a smoother forecast, not a better one.
+Check the power spectrum and the activity (forecast variance) before calling an
+RMSE gain an improvement in skill.
+
 ## Compare Matched Units, Not Aggregates
 
 Per-unit losses and errors are usually heavy-tailed, so a mean over a window is
 dominated by whichever few hard units it happens to contain. Pair by unit, report
 medians and a paired ratio, and treat a difference that survives neither as absent.
+For forecasts the unit is usually the initialization date: pair two models on the
+same dates and lead times, and resample by block (week or month) for uncertainty,
+since neighboring dates are not independent.
 
 ## Read The Units Before Converting
 
@@ -95,10 +119,14 @@ medians and a paired ratio, and treat a difference that survives neither as abse
 - A distribution or gate QC gallery must deterministically include the best example,
   the nearest below threshold, the nearest above threshold, and the worst, within
   each major stratum. The first few examples in lexicographic order are not enough.
-- A renderer working in a native coordinate system must not assume a fixed array
-  axis is the one to slice along. Choose a readable plane from the actual geometry,
-  and verify explicitly that anisotropic inputs do not collapse into unreadable
-  narrow panels.
+- A map renderer must not assume array axis order or orientation. Check latitude
+  order (north up), the longitude convention and seam (0–360 versus −180–180),
+  and pressure-level order; verify on a field with known structure, such as land–sea
+  contrast in T2m, before trusting a gallery.
+- Choose a projection that shows the region the claim is about, including the
+  poles when global, and state whether the field is on the model's native grid or
+  regridded. Keep one color scale per variable across lead times and models, and
+  center error and anomaly scales at zero.
 
 ## References
 

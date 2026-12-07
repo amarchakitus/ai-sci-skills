@@ -6,19 +6,19 @@ ICLR, NeurIPS, ICML, CVPR and their neighbors.
 The reader is a researcher with several papers to review in the same window,
 reading fast and deciding early whether this one is worth close attention.
 Reviews are public and quotable, and a reviewer who misreads a sentence says
-so in writing. This register sits between `talk` and `journal-imrad`: it keeps
-the direct voice of a talk and the formality of a manuscript.
+so in writing. This register sits between `talk` and `journal-manuscript`: it
+keeps the direct voice of a talk and the formality of a manuscript.
 
 ## Voice
 
 - **Active voice and the first person.** "We show", not "it is shown". This is
-  the sharpest difference from journal-imrad, where person and voice follow
+  the sharpest difference from journal-manuscript, where person and voice follow
   the house style. Here the first person is expected in every section,
   including the abstract and the method. Use the passive only where the agent
   genuinely is not the point.
 - **No contractions.** Active voice is not informality, and a reader of this
   file will assume otherwise. "Cannot", not "can't" — the same rule as
-  journal-imrad and the opposite of talk. The paper is direct, not casual.
+  journal-manuscript and the opposite of talk. The paper is direct, not casual.
 - **Front-load.** The first sentence of a paragraph carries its point and the
   rest supports it. A reviewer skimming reads first sentences, so a paragraph
   that builds to its claim in the last line has spent its one chance. Same for
@@ -29,7 +29,7 @@ the direct voice of a talk and the formality of a manuscript.
 
 ## Jargon threshold
 
-Low — lower than journal-imrad. The field's shared vocabulary is large, and
+Low — lower than journal-manuscript. The field's shared vocabulary is large, and
 spelling out a standard term reads as padding: attention, KL, logits, linear
 probe, held-out, teacher forcing all stay, unglossed.
 
@@ -47,7 +47,7 @@ They will guess, and the guess goes into the review.
 ## Naming methods
 
 **The Method section is exposition, not a rebuild recipe** — reproduction
-detail goes to the appendix — so the journal-imrad rule inverts here. State
+detail goes to the appendix — so the journal-manuscript rule inverts here. State
 the idea in words first: what the method does and why that should work, then
 the equations that implement it. A Method section opening on notation makes
 the reader reconstruct the idea from the machinery.

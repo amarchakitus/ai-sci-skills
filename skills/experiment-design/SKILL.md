@@ -39,7 +39,7 @@ When proposing an experiment, report:
 ## Choose Readouts Carefully
 
 - Pick the smallest set of metrics, artifacts, or visual checks that can separate the hypotheses.
-- Include a visual readout when failure modes are easier to see than summarize, for example overlays, curves, slices, masks, diff images, or before/after artifact views.
+- Include a visual readout when failure modes are easier to see than summarize, for example forecast and difference maps, skill-by-lead-time curves, power spectra, rank histograms, or before/after views of a named event.
 - Include at least one readout that reflects the real success criterion, not just a proxy.
 - Name in advance what outcomes would favor each hypothesis.
 - Decide how you will interpret mixed results before launching.
@@ -61,7 +61,8 @@ When proposing an experiment, report:
 
 Unless the project sets a different scope, default to the full eligible dataset
 for training, analyses, comparisons and scientific diagnostics. A smaller
-experiment matrix means fewer arms, not fewer participants. Do not substitute a
+experiment matrix means fewer arms, not fewer evaluation years or initialization
+dates. Do not substitute a
 subset for convenience, queue delay, or an estimate that a full run will take too
 long. If a concrete resource constraint prevents the full run, explain it and ask
 the user before narrowing scientific scope.
@@ -83,10 +84,12 @@ the mechanical fact and what remains untested; draw scientific conclusions from
 the full eligible comparison. A basic failure may require an implementation repair,
 not a verdict on the method.
 
-"Eligible" respects participant-exclusive folds, authorized data access and sealed
-confirmation sets: full training means every training-eligible participant, not
+"Eligible" respects time-blocked folds, authorized data access and sealed
+confirmation sets: full training means every training-eligible year, not
 training on validation or confirmation data. Resampling-based uncertainty and
 selected illustrations may accompany a full-cohort analysis; they do not replace it.
+For a forecast comparison, the full eligible set is every initialization in the
+evaluation period at the declared times, not a handful of case-study dates.
 Before rejecting a method family, evaluate its strongest mechanically credible
 formulation on the full currently eligible cohort, and record the denominator and
 every exclusion.

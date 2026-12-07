@@ -31,7 +31,7 @@ Two more, both comma-separated pieces of path, let inline code (`os.walk`,
 nothing, while still refusing it on data:
 
 - `SLURM_GUARD_SOURCE_TREES`, such as `scripts/,docs/,src/`;
-- `SLURM_GUARD_DATA_TREES`, such as `outputs/,runs/,dicom`.
+- `SLURM_GUARD_DATA_TREES`, such as `outputs/,runs/,era5`.
 
 An inline walk passes when its command names a source tree and no data tree.
 Without the first setting every inline walk over a shared filesystem is
