@@ -2,11 +2,12 @@
 
 A manuscript for a peer-reviewed journal — Geophysical Research Letters,
 Weather and Climate Dynamics, BAMS, Nature, Science, Nature Communications,
-Nature Geoscience, Nature Climate Change and their neighbors. This register
-sets the voice, whatever the section order: GRL and WCD follow Introduction /
-Methods / Results / Discussion, the Nature and Science families move Methods
-after the main text, and the venue file in `paper-structure` says where each
-section goes.
+Nature Geoscience, Nature Climate Change, Scientific Data and their neighbors.
+This register sets the voice, whatever the section order: GRL and WCD follow
+Introduction / Methods / Results / Discussion, the Nature and Science families
+move Methods after the main text, a Scientific Data Data Descriptor has no
+Results or Discussion at all, and the venue file in `paper-structure` says
+where each section goes.
 
 Three readers, not one: a reviewer looking for what is wrong, a copy editor
 applying a house style, and a scientist two years from now trying to rebuild
