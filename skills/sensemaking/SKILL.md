@@ -122,14 +122,9 @@ since neighboring dates are not independent.
 - A distribution or gate QC gallery must deterministically include the best example,
   the nearest below threshold, the nearest above threshold, and the worst, within
   each major stratum. The first few examples in lexicographic order are not enough.
-- A map renderer must not assume array axis order or orientation. Check latitude
-  order (north up), the longitude convention and seam (0–360 versus −180–180),
-  and pressure-level order; verify on a field with known structure, such as land–sea
-  contrast in T2m, before trusting a gallery.
-- Choose a projection that shows the region the claim is about, including the
-  poles when global, and state whether the field is on the model's native grid or
-  regridded. Keep one color scale per variable across lead times and models, and
-  center error and anomaly scales at zero.
+- Draw maps and galleries as `weather-plotting` describes: axis order and
+  orientation, projection, one color scale per variable, error scales centered
+  at zero.
 
 ## References
 

@@ -110,6 +110,9 @@ Each name links to the skill's folder.
 - **[paper-structure](skills/paper-structure/)**: organize a manuscript for a
   specific venue: fix the claim, load the venue's section skeleton and limits,
   and budget words before drafting.
+- **[weather-plotting](skills/weather-plotting/)**: make weather maps and
+  verification figures that read at their final size, and check them with a
+  layout checker for overlapping text, small type and wasted space.
 - **[quarto-presentations](skills/quarto-presentations/)**: create, render,
   check and export Quarto reveal.js slide decks.
 

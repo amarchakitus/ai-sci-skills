@@ -100,6 +100,10 @@
     {
       "name": "training-run-hygiene",
       "source": "./skills/training-run-hygiene"
+    },
+    {
+      "name": "weather-plotting",
+      "source": "./skills/weather-plotting"
     }
   ]
 }

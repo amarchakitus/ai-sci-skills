@@ -170,10 +170,9 @@ By default, show example QC as grids of one complete batch: inputs, augmentation
 outputs, scores, attention maps and native-detail crops. For gridded weather
 fields, a QC grid is a set of maps for fixed variables, levels and lead times:
 the forecast, the verifying analysis and their difference, plus individual
-ensemble members and the ensemble mean for an ensemble model. Use the full
-domain on a stated projection, one fixed color scale per variable across lead
-times and checkpoints, and a diverging scale centered at zero for errors.
-Include
+ensemble members and the ensemble mean for an ensemble model, drawn as
+`weather-plotting` describes, with one color scale per variable across lead
+times and checkpoints. Include
 every batch member and every applicable consumed view and context/reference role,
 with clear labels. Use the data loader's grouping and configured batch size;
 identify a fixed QC batch explicitly. Save the grids in the experiment output
