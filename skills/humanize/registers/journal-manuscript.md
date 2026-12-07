@@ -1,8 +1,12 @@
-# Register: journal-imrad
+# Register: journal-manuscript
 
-A manuscript for a peer-reviewed journal in the Introduction / Methods /
-Results / Discussion tradition — MRM, JMRI, Radiology, Magnetic Resonance
-Imaging and their neighbors.
+A manuscript for a peer-reviewed journal — Geophysical Research Letters,
+Weather and Climate Dynamics, BAMS, Nature, Science, Nature Communications,
+Nature Geoscience, Nature Climate Change and their neighbors. This register
+sets the voice, whatever the section order: GRL and WCD follow Introduction /
+Methods / Results / Discussion, the Nature and Science families move Methods
+after the main text, and the venue file in `paper-structure` says where each
+section goes.
 
 Three readers, not one: a reviewer looking for what is wrong, a copy editor
 applying a house style, and a scientist two years from now trying to rebuild
@@ -32,21 +36,26 @@ for the second and third.
 
 Moderate, and asymmetric by section. The shared vocabulary of a venue's
 readership is large, and using the field's exact term is a correctness
-requirement rather than a lapse: $K^{\mathrm{trans}}$, spoiled gradient echo,
-intraclass correlation, repeatability coefficient all stay, unglossed.
+requirement rather than a lapse: geopotential height at 500 hPa, anomaly
+correlation coefficient, CRPS, spread–skill ratio, baroclinic instability,
+lead time all stay, unglossed. Nature-family and Science readers are broader
+than a GRL or WCD reader: there, a term outside general geoscience gets a
+clause at first use.
 
 The rule that still applies, everywhere: a sentence must not depend on the
 reader already knowing the answer. Define a term once, at first use, when it is
 specific to this work rather than to the field.
 
 An identity, invariance, or mechanism is followed, in the same or the next
-sentence, by what it does to the quantity the paper is about. "Scaling the AIF
-and dividing the parameters by the same factor leaves the fit unchanged" reads
-as "scale does not matter" until the next clause says that the parameters
-absorb the whole scale error at the same residual. A physics term or piece of
-apparatus that a sentence's point rests on gets a clause saying why it is there
-("the aorta lies far from the breast coil, so elements were added behind the
-patient"); a definition only when the venue's reader would need one.
+sentence, by what it does to the quantity the paper is about. "Smoothing a
+forecast lowers its RMSE at long lead times" reads as "smoothing helps" until
+the next clause says that the gain comes from removing unpredictable small
+scales, so the forecast loses the variance a user of extremes needs. A physics
+term or piece of apparatus that a sentence's point rests on gets a clause
+saying why it is there ("forecasts were verified against ERA5 rather than the
+operational analysis, so the baseline IFS forecast starts from a different
+initial state than the one it is scored against"); a definition only when the
+venue's reader would need one.
 
 What to strike is invented vocabulary — a name this manuscript coined for its
 own convenience and then used as though the field shared it.
@@ -57,7 +66,8 @@ own convenience and then used as though the field shared it.
 asymmetry that a single-register editor gets wrong.
 
 - *Methods* must name the method precisely enough to rebuild from. Naming the
-  quadrature rule, the trainer configuration, the erosion distance is the job.
+  training period, the verifying analysis, the latitude weighting, the
+  ensemble size behind a CRPS is the job.
   Do not rewrite a Methods sentence into a statement of consequence.
 - *Results* states what was measured, in the units it was measured in.
 - *Discussion* interprets. Here, and only here, prefer the consequence over the
@@ -91,10 +101,10 @@ Per-venue specifics live in `paper-structure/venues/<venue>.md`, installed at
 venue's file and apply its **Abstract** and **References** sections, which are
 the two that change how prose is written rather than how it is organized.
 
-Two examples of why this cannot be a default: Magnetic Resonance in Medicine
-requires a passive abstract with no first person, and names the section
-`Methods` rather than `Materials and Methods`, while other journals in the
-same tradition require neither.
+Two examples of why this cannot be a default: a Nature-family paper puts
+Methods after the main text and references, while GRL keeps Methods in the
+body and adds Key Points and a Plain Language Summary that are written for a
+different reader than the abstract.
 
 If the venue has no file yet, write one from `venues/_template.md` before
 editing. Guessing a house style is how a manuscript acquires a voice its

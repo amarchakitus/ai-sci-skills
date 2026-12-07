@@ -30,10 +30,10 @@ work, stop delegating that task shape even when Claude quota is free.
    Do not improvise a second worktree under `/tmp`; inspect a baseline with `git show` or a
    worktree created under the configured root.
 4. Create the state directory outside the worktree. Use a protected directory when the
-   prompt or result is private. Keep PHI, credentials and protected clinical text out of
-   the prompt and out of worker-visible paths. De-identified study identifiers -- the
-   accession or subject keys a de-identified cohort is organized by -- are fine, and a
-   worker usually cannot do the work without them.
+   prompt or result is private. Keep credentials, API keys and data under a restrictive
+   license or embargo out of the prompt and out of worker-visible paths. Dataset names,
+   paths and run identifiers are fine, and a worker usually cannot do the work without
+   them.
 5. Write a self-contained prompt that includes:
    - the exact outcome and boundaries;
    - relevant user constraints and applicable repository rules;

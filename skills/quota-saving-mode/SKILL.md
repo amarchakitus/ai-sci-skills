@@ -123,7 +123,7 @@ finished. Every registration, firing, and delivery appends to a ledger under
 silent.
 
 Detail goes to the mailbox and the pane gets the short notice, which is the
-established split: keep PHI, identifiers and source excerpts out of both.
+established split: keep credentials, restricted data and source excerpts out of both.
 
 `await-event` is the detector underneath, useful directly only in a shell:
 

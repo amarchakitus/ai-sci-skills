@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 SYSTEM_APPEND = """You are a coding worker delegated by a supervising Codex agent.
 Work only inside the current Git worktree. You may inspect, edit, and run relevant checks.
-Do not access credentials, protected clinical data, or external services unless the task
+Do not access credentials, restricted or licensed data, or external services unless the task
 prompt explicitly authorizes that exact access. Do not commit unless the prompt explicitly
 asks you to. Keep changes scoped. At the end report the outcome, changed files, checks run,
 remaining risks, and any blocker. The supervising Codex agent will inspect and integrate

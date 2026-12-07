@@ -1,7 +1,7 @@
 # <Venue name> (<abbreviation>)
 
 **Verified:** <date> against <source URL or document>.
-**Register:** `<talk | journal-imrad | ml-conference>`
+**Register:** `<talk | journal-manuscript | ml-conference>`
 
 <One or two sentences: what this venue is, who reads it, what kind of paper
 belongs here.>

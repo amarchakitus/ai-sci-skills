@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Envs"
+  short_description: "Pick and use cvenv, pixi or uv environments"
+  default_prompt: "Use $python-env to set up or change the Python environment for this task."

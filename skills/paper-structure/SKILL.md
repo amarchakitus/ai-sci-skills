@@ -10,11 +10,13 @@ room it gets. For how a sentence sounds, use `humanize` with the register the
 venue file names. For whether a number is trustworthy, use `sensemaking`. For
 whether a claim outruns its evidence, use `skeptical-labmate`.
 
-Structure is not universal. A clinical physics manuscript puts Methods before
+Structure is not universal. A GRL or WCD manuscript puts Methods before
 Results and weaves prior work through the Introduction and Discussion; a
+Nature-family or Science paper puts Methods last, after the references, and
+keeps the main text to what a broad reader needs to follow the figures; a
 machine learning conference paper gives Related Work its own section and wants
-a reproducibility statement; some high-profile journals put Methods last. So
-the skeleton comes from the venue, never from habit.
+a reproducibility statement. So the skeleton comes from the venue, never from
+habit.
 
 ## Start by loading the venue
 
@@ -76,19 +78,22 @@ work without asking you a question. This is the one section where naming the
 method precisely is the job rather than a lapse, and where stating a routine
 check is required rather than self-congratulation.
 
-**Where the cohort goes** depends on the venue's genre, and getting this
-wrong is a common import from the wrong tradition. In a clinical or
-epidemiological journal, Methods gives eligibility and recruitment and Results
-opens with a patient-characteristics table, because who was studied is a
-finding. In a methods or physics journal the cohort is apparatus: it belongs
-in Methods entirely, and Results is about the measurement. Check what the
-venue's own recent papers do before moving anything.
+**Where the data and verification protocol go** depends on the venue, and
+getting this wrong is a common import from the wrong tradition. In GRL, WCD
+or BAMS the training data, held-out years, verifying analysis, baselines and
+scoring rules are apparatus: they belong in Methods (or a Data section), and
+Results is about the forecasts. In a Nature-family or Science paper the main
+text carries one or two sentences of that apparatus — enough to read the
+first figure — and the full protocol goes in Methods after the references.
+Check what the venue's own recent AI-weather papers do before moving
+anything.
 
-The exception worth looking for: if a cohort property is an **independent
-variable** in the analysis rather than only a description — a scanner field
-strength, a sampling rate, an acquisition parameter you stratify by — then its
-distribution has a claim on Results even at a methods venue, because the
-reader needs it to judge the stratification.
+The exception worth looking for: if a data property is an **independent
+variable** in the analysis rather than only a description — horizontal
+resolution, lead time, length of the training period, reanalysis versus
+operational initial conditions, region or season you stratify by — then it
+has a claim on Results even at a methods venue, because the reader needs it
+to judge the stratification.
 
 **A Methods paragraph that reasons is a Discussion paragraph in the wrong
 place.** This is the most frequent structural defect in a Methods section, and
@@ -107,9 +112,9 @@ Results section gets shorter and better.
 **Discussion.** Interprets. What the work establishes, how it relates to what
 was known, what it cannot settle, and what follows. Does not restate Results
 numbers; a number appears here only when the interpretation cannot be stated
-without it. Limitations are stated plainly and specifically — "single
-institution, so transfer to other scanners is untested" rather than "further
-work is needed".
+without it. Limitations are stated plainly and specifically — "trained and
+verified on ERA5 only, so skill from operational initial conditions is
+untested" rather than "further work is needed".
 
 **Abstract.** Written last, from the finished paper. Follow the venue's
 structure exactly; several venues enforce headings, a word count, and a voice.
@@ -120,9 +125,9 @@ structure exactly; several venues enforce headings, a word count, and a voice.
   it is supplementary.
 - The caption stands alone. A reader who sees only the figure and its caption
   should get the point without hunting for the paragraph.
-- The text says what the figure shows, not that it exists. "Amplitude falls
-  with depth (Figure 2)" beats "Figure 2 shows the relationship between
-  amplitude and depth".
+- The text says what the figure shows, not that it exists. "Skill falls
+  faster in the tropics than in the extratropics (Figure 2)" beats "Figure 2
+  shows skill as a function of latitude".
 - Count figures and tables against the venue's combined limit from the start.
   Discovering at the end that two must go is how a good panel gets cut for the
   wrong reason.
@@ -134,9 +139,10 @@ is placed as one.
 
 - Put it where it supports the spine, not in a section of its own at the end.
 - State what it rules out, not what it did not achieve.
-- Give the mechanism. "The exclusions cannot help, because the contaminant is
-  stable within a patient and therefore sits in the between-patient term" is a
-  finding. "The exclusions did not improve reproducibility" is a null.
+- Give the mechanism. "Longer rollout fine-tuning cannot lower day-10 RMSE
+  further, because the remaining error is unpredictable small-scale variance
+  that a deterministic MSE forecast can only remove by smoothing" is a finding.
+  "Longer fine-tuning did not improve day-10 skill" is a null.
 - If the negative result is the paper's main contribution, the spine sentence
   should say so, and the Introduction should promise it.
 

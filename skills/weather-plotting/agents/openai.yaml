@@ -1,0 +1,4 @@
+interface:
+  display_name: "Weather Plotting"
+  short_description: "Readable weather maps and verification figures"
+  default_prompt: "Use $weather-plotting to make this figure and check its layout at the final size."

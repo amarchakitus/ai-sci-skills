@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Record one suggested improvement to a skill, in one line, for later review.
+
+An agent that finds a skill wrong or incomplete follows it anyway for the task
+at hand, unless the person overrides it, and records what it found here. The
+skill is changed only when the person reviews the notes, so a note costs one
+short command now and nothing until then.
+
+Usage:
+  skill-note SKILL "what happened" "suggested change"   record a note
+  skill-note --list                                     count open notes per skill
+  skill-note --path                                     print the notes file
+
+Each note is one JSON line in the notes file, with the time, the project
+directory and the agent's name added. Appending one short line is atomic, so
+several agents sharing a checkout can write at once.
+
+The notes file is $SKILL_NOTES when set, otherwise ~/.skill-notes/inbox.jsonl,
+the same for every agent on the machine whether the command came from a plugin
+or a link into the clone. Run from the clone, it also checks that the skill
+exists.
+
+A second note on the same skill from the same project within two hours is
+refused, so one confusion cannot fill the list; --force overrides that.
+Written for Python 3.7, the oldest interpreter a cluster's system python3 may be.
+"""
+import datetime
+import json
+import os
+import socket
+import sys
+
+WINDOW_HOURS = 2
+
+
+def die(message):
+    sys.stderr.write("skill-note: {0}\n".format(message))
+    sys.exit(2)
+
+
+def clone_root():
+    """The ai-sci-skills clone this script lives in, if it is run from one."""
+    here = os.path.dirname(os.path.realpath(__file__))
+    for _ in range(4):
+        if os.path.isfile(os.path.join(here, ".claude-plugin", "marketplace.json")) and \
+                os.path.isdir(os.path.join(here, "skills")):
+            return here
+        here = os.path.dirname(here)
+    return None
+
+
+def notes_file():
+    return os.path.expanduser(os.environ.get("SKILL_NOTES") or "~/.skill-notes/inbox.jsonl")
+
+
+def agent_name():
+    if os.environ.get("AGENTCOMM_AGENT"):
+        return os.environ["AGENTCOMM_AGENT"]
+    if os.environ.get("CLAUDECODE"):
+        return "claude-code"
+    if any(k.startswith("CODEX_") for k in os.environ):
+        return "codex"
+    return "unknown"
+
+
+def project_dir():
+    here = os.getcwd()
+    probe = here
+    while True:
+        if os.path.exists(os.path.join(probe, ".git")):
+            return probe
+        parent = os.path.dirname(probe)
+        if parent == probe:
+            return here
+        probe = parent
+
+
+def read_notes(path):
+    notes = []
+    try:
+        with open(path) as handle:
+            for line in handle:
+                line = line.strip()
+                if line:
+                    try:
+                        notes.append(json.loads(line))
+                    except ValueError:
+                        continue
+    except IOError:
+        pass
+    return notes
+
+
+def main(argv):
+    path = notes_file()
+    if argv[:1] in (["-h"], ["--help"]) or not argv:
+        sys.stdout.write(__doc__)
+        return 0 if argv else 2
+    if argv[:1] == ["--path"]:
+        print(path)
+        return 0
+    if argv[:1] == ["--list"]:
+        counts = {}
+        for note in read_notes(path):
+            counts[note.get("skill", "?")] = counts.get(note.get("skill", "?"), 0) + 1
+        if not counts:
+            print("no open skill notes ({0})".format(path))
+        for skill in sorted(counts):
+            print("{0:4d}  {1}".format(counts[skill], skill))
+        return 0
+
+    force = "--force" in argv
+    args = [a for a in argv if a != "--force"]
+    if len(args) != 3:
+        die('usage: skill-note SKILL "what happened" "suggested change" [--force]')
+    skill, observed, suggestion = (a.strip() for a in args)
+    if not skill or not observed or not suggestion:
+        die("all three arguments must be non-empty")
+    if len(observed) + len(suggestion) > 600:
+        die("keep a note under 600 characters; the review reads the evidence itself")
+
+    root = clone_root()
+    if root and not os.path.isfile(os.path.join(root, "skills", skill, "SKILL.md")):
+        die("no skill named {0!r} in {1}".format(skill, root))
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    project = project_dir()
+    if not force:
+        for note in read_notes(path):
+            if note.get("skill") != skill or note.get("project") != project:
+                continue
+            try:
+                then = datetime.datetime.strptime(note["time"], "%Y-%m-%dT%H:%M:%SZ").replace(
+                    tzinfo=datetime.timezone.utc)
+            except (KeyError, ValueError):
+                continue
+            if (now - then).total_seconds() < WINDOW_HOURS * 3600:
+                die("a note on {0} from this project is already open from {1}: {2!r}. "
+                    "Do not add another for the same issue; pass --force only for a "
+                    "different problem.".format(skill, note["time"], note.get("observed", "")))
+
+    note = {
+        "time": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "skill": skill,
+        "observed": observed,
+        "suggestion": suggestion,
+        "project": project,
+        "host": socket.gethostname().split(".")[0],
+        "agent": agent_name(),
+    }
+    directory = os.path.dirname(path)
+    if directory and not os.path.isdir(directory):
+        os.makedirs(directory, exist_ok=True)
+    line = json.dumps(note, ensure_ascii=False) + "\n"
+    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+    try:
+        os.write(fd, line.encode("utf-8"))
+    finally:
+        os.close(fd)
+    print("skill-note: recorded for {0} in {1}".format(skill, path))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

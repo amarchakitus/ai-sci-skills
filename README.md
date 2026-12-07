@@ -17,7 +17,7 @@ that project's own notes (see [Adapting to a project](#adapting-to-a-project)).
 Ask your coding agent to do it:
 
 ```
-Install the skills from https://github.com/uchicago-dsi/ai-sci-skills for
+Install the skills from https://github.com/amarchakitus/ai-sci-skills for
 yourself, following its INSTALL.md.
 ```
 
@@ -61,6 +61,10 @@ Each name links to the skill's folder.
 
 - **[slurm](skills/slurm/)**: submit, inspect and debug Slurm jobs without
   mixing scheduler problems with runtime failures.
+- **[python-env](skills/python-env/)**: pick and use Python environments:
+  cvenv on HPC clusters so environments don't fill file-count quotas, pixi
+  elsewhere, uv where a project already uses it. Ships an opt-in guard against
+  creating environments on a shared filesystem.
 - **[job-babysitting](skills/job-babysitting/)**: classify job health and choose
   the next action.
 - **[run-provenance](skills/run-provenance/)**: decide how much provenance a run
@@ -78,6 +82,9 @@ Each name links to the skill's folder.
 - **[lab-notebook](skills/lab-notebook/)**: keep records restartable and
   auditable.
 - **[handoff](skills/handoff/)**: create restart-ready session handoffs.
+- **[skill-feedback](skills/skill-feedback/)**: record a suggested fix to a
+  skill in one line instead of working around it, and review the notes into
+  proposed edits when you choose.
 
 ### Writing code
 
@@ -106,6 +113,9 @@ Each name links to the skill's folder.
 - **[paper-structure](skills/paper-structure/)**: organize a manuscript for a
   specific venue: fix the claim, load the venue's section skeleton and limits,
   and budget words before drafting.
+- **[weather-plotting](skills/weather-plotting/)**: make weather maps and
+  verification figures that read at their final size, and check them with a
+  layout checker for overlapping text, small type and wasted space.
 - **[quarto-presentations](skills/quarto-presentations/)**: create, render,
   check and export Quarto reveal.js slide decks.
 

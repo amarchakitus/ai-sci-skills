@@ -23,7 +23,7 @@ If you are not already reading a clone, clone it where the person keeps
 software, by default `~/ai-sci-skills`:
 
 ```bash
-git clone https://github.com/uchicago-dsi/ai-sci-skills.git ~/ai-sci-skills
+git clone https://github.com/amarchakitus/ai-sci-skills.git ~/ai-sci-skills
 ```
 
 ## 3. Install the skills
@@ -33,7 +33,7 @@ brings the skill's helper agents, puts its commands on your `PATH`, and turns
 on its hooks where the skill says they should be on.
 
 ```
-claude plugin marketplace add uchicago-dsi/ai-sci-skills
+claude plugin marketplace add amarchakitus/ai-sci-skills
 claude plugin install <skill>@ai-sci-skills --scope user
 ```
 
@@ -104,6 +104,8 @@ skills you installed:
 | `quota-saving-mode` | Nothing for Claude Code. Codex uses `await-notify` from step 4. |
 | `claude-code-worker` | Needs the `claude` command installed and logged in; if it is missing, tell the person. |
 | `slurm` | Nothing now. On first use in a project it writes the cluster's facts to `docs/slurm-site.md`. Its login-node guard is optional: **ask** before turning it on, as `hooks/README.md` describes. |
+| `python-env` | On an HPC cluster, check for `cvenv` (`command -v cvenv`, or `~/.cvenv/bin/cvenv`). If it is missing, **ask** before installing it as the skill describes; the installer writes settings and can edit the shell profile. Its shared-filesystem guard is optional: **ask** before setting `PYTHON_ENV_GUARD_SHARED_ROOTS`, as `skills/python-env/README.md` describes. |
+| `skill-feedback` | Nothing for Claude Code. For Codex and other agents, link `skill-note` as in step 4, and **ask** before adding the short rule in `skills/skill-feedback/README.md` to their global instructions (`~/.codex/AGENTS.md`). |
 | `humanize` | Its US-spelling commit guard is optional: **ask** before turning it on, as `hooks/README.md` describes. |
 
 ## 6. Restart

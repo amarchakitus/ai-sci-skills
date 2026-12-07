@@ -1,9 +1,10 @@
 # Register: specialist-talk
 
 Slides, briefs and emails for collaborators who are domain experts in the
-measurement itself: an MRI physicist reviewing an imaging analysis, a
-statistician reviewing a model, a clinician reviewing a cohort. Everything in
-`talk.md` applies except where this file says otherwise.
+science itself: an atmospheric dynamicist reviewing a model's blocking
+events, a forecaster at an operational center reviewing verification, a
+statistician reviewing an ensemble calibration. Everything in `talk.md`
+applies except where this file says otherwise.
 
 The reader knows the field better than the author does, and has not seen any
 of the work. They will judge each result by whether they can tell exactly what
@@ -11,10 +12,10 @@ was done.
 
 ## Jargon threshold
 
-Shared terms stay unglossed. Signal ratios, k-space, sequence names, relaxation
-times, partial volume, a named curve family: the audience uses these daily, and
-defining them reads as talking down. The aggressive plain-language rule in
-`talk.md` does not apply to the field's own vocabulary.
+Shared terms stay unglossed. Z500, T850, lead time, ACC, CRPS, spread–skill,
+data assimilation, a named reanalysis or operational model: the audience uses
+these daily, and defining them reads as talking down. The aggressive
+plain-language rule in `talk.md` does not apply to the field's own vocabulary.
 
 The project's private vocabulary is the opposite case. A run name, an internal
 arm label ("s0.4", "production prior arm"), a cohort code or a home-made metric

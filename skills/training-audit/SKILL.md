@@ -43,8 +43,8 @@ development readouts for tuning.
 
 Plot or inspect the initial checkpoint and early downstream measurements alongside
 training loss, LR and exposure. A falling SSL loss does not demonstrate improving
-downstream features. Show presentations and distinct eligible units (images,
-exams, participants) separately; repeated crops are not new independent examples.
+downstream features. Show presentations and distinct eligible units (initialization
+dates, years, events) separately; repeated crops are not new independent examples.
 
 ## Investigate only plausible mechanisms
 

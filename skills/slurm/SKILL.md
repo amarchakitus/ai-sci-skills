@@ -49,7 +49,7 @@ description: "Inspect queue state, submit or cancel jobs, debug sbatch and submi
 
 - Prefer the environment and launcher named by the current workspace policy or existing command patterns.
 - If the environment is not obvious, inspect nearby `AGENTS.md`, `README*`, environment specifications, module files, container definitions, package metadata, or checked-in launcher scripts.
-- Reuse the project’s existing convention, whether it uses environment modules, a virtual environment, Conda or Mamba, a container, a workflow engine, or direct executables. Do not introduce a new environment manager merely to submit a job.
+- Reuse the project’s existing convention, whether it uses environment modules, a virtual environment, Conda or Mamba, a container, a workflow engine, or direct executables. Do not introduce a new environment manager merely to submit a job. When a job needs a new environment, follow `python-env`.
 
 ## Choose The Operation
 
