@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Feedback"
+  short_description: "Note skill fixes in one line; review them on request"
+  default_prompt: "Use $skill-feedback to review the open skill notes."

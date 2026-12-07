@@ -90,6 +90,10 @@
       "source": "./skills/skeptical-labmate"
     },
     {
+      "name": "skill-feedback",
+      "source": "./skills/skill-feedback"
+    },
+    {
       "name": "slurm",
       "source": "./skills/slurm"
     },

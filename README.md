@@ -82,6 +82,9 @@ Each name links to the skill's folder.
 - **[lab-notebook](skills/lab-notebook/)**: keep records restartable and
   auditable.
 - **[handoff](skills/handoff/)**: create restart-ready session handoffs.
+- **[skill-feedback](skills/skill-feedback/)**: record a suggested fix to a
+  skill in one line instead of working around it, and review the notes into
+  proposed edits when you choose.
 
 ### Writing code
 
